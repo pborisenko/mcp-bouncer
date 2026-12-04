@@ -1,0 +1,23 @@
+[Unit]
+Description=MCP OAuth authorization server
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=mcp-oauth
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/mcp-oauth
+EnvironmentFile=/etc/mcp-oauth.env
+ExecStart=/usr/local/bin/mcp-oauth
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

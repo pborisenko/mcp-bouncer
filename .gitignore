@@ -1,0 +1,5 @@
+/mcp-oauth
+/oauth.sqlite*
+*.env
+__pycache__/
+.venv/
